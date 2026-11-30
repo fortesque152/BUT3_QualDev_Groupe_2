@@ -1,59 +1,29 @@
 package start;
 
-import static enumerations.EDeplacement.A;
-import static enumerations.EDeplacement.D;
-import static enumerations.EDeplacement.G;
-import static enumerations.EDirection.EAST;
-import static enumerations.EDirection.NORTH;
-
+import enumerations.EModeDeplacement;
 import exceptions.DeplacementException;
-import modele.Grille;
-import modele.Robot;
 import modele.Tondeuse;
 import service.RobotManager;
 
+import static enumerations.EDeplacement.*;
+import static enumerations.EDirection.*;
+
+/** Démonstration de deux stratégies sur une même interface RobotManager. */
 public class DemarreTondeuse {
+    public static void main(String[] args) throws DeplacementException {
+        Tondeuse standard = new Tondeuse(5, 5, 1, 2, NORTH);
+        Tondeuse rapide = new Tondeuse(5, 5, 1, 2, NORTH, EModeDeplacement.RAPIDE);
+        RobotManager managerStandard = new RobotManager(standard);
+        RobotManager managerRapide = new RobotManager(rapide);
 
-	public static void main(String[] args) {
+        managerStandard.deplacement(A);
+        managerRapide.deplacement(A);
+        System.out.println("Standard : " + standard);
+        System.out.println("Rapide   : " + rapide);
 
-		Grille grille = new Grille(5, 5);
-
-		Robot robot1 = new Tondeuse(grille, 1, 2, NORTH);
-		Robot robot2 = new Tondeuse(grille, 3, 3, EAST);
-
-		RobotManager manager1 = new RobotManager(robot1);
-		RobotManager manager2 = new RobotManager(robot2);
-
-		try {
-			// Déplacement de la tondeuse 1
-			manager1.deplacement(G);
-			manager1.deplacement(A);
-			manager1.deplacement(G);
-			manager1.deplacement(A);
-			manager1.deplacement(G);
-			manager1.deplacement(A);
-			manager1.deplacement(G);
-			manager1.deplacement(A);
-			manager1.deplacement(A);
-
-			System.out.println(robot1);
-
-			// Déplacement de la tondeuse 2
-			manager2.deplacement(A);
-			manager2.deplacement(A);
-			manager2.deplacement(D);
-			manager2.deplacement(A);
-			manager2.deplacement(A);
-			manager2.deplacement(D);
-			manager2.deplacement(A);
-			manager2.deplacement(D);
-			manager2.deplacement(D);
-			manager2.deplacement(A);
-
-			System.out.println(robot2);
-
-		} catch (DeplacementException e) {
-			System.out.println(e.getMessage());
-		}
-	}
+        rapide.setModeDeplacement(EModeDeplacement.STANDARD);
+        managerRapide.deplacement(D);
+        managerRapide.deplacement(A);
+        System.out.println("Rapide après changement de stratégie : " + rapide);
+    }
 }

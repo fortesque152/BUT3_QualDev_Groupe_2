@@ -1,35 +1,22 @@
 package service;
 
 import enumerations.EDeplacement;
-import enumerations.EDirection;
 import exceptions.DeplacementException;
-import modele.Robot;
+import interfaces.IRobot;
 
+/** Contexte du pattern Strategy : délègue le déplacement au robot. */
 public class RobotManager {
+    private final IRobot robot;
 
-    private final Robot robot;
-
-    public RobotManager(Robot robot) {
+    public RobotManager(IRobot robot) {
+        if (robot == null) {
+            throw new IllegalArgumentException("Un robot est obligatoire");
+        }
         this.robot = robot;
     }
 
-    public void deplacement(EDeplacement deplacement) throws DeplacementException {
-        switch (deplacement) {
-            case A -> deplacerEnAvant();
-            case D -> robot.setSens(robot.getSens().droite());
-            case G -> robot.setSens(robot.getSens().gauche());
-        }
+    public void deplacement(EDeplacement commande) throws DeplacementException {
+        robot.getStrategieDeplacement().deplacer(robot, commande);
     }
 
-    private void deplacerEnAvant() throws DeplacementException {
-        EDirection sens = robot.getSens();
-        int x = robot.getCaseFinale().getX() + sens.getX();
-        int y = robot.getCaseFinale().getY() + sens.getY();
-
-        try {
-            robot.setCaseFinale(robot.getPelouse().getCase(x, y));
-        } catch (IndexOutOfBoundsException e) {
-            throw new DeplacementException("Déplacement Impossible !");
-        }
-    }
 }
