@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class FileReader {
 
-	private static String MY_FILE = "src/main/resources/tondeuse.txt";
+	private static String MY_FILE = "src/tondeuse.txt";
 
 	public String read() throws FileNotFoundException {
 		File doc = new File(MY_FILE);
