@@ -1,0 +1,16 @@
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/start/DemarreTondeuse.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/service/RobotManager.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/modele/Case.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/modele/Tondeuse.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/strategie/StrategieDeplacement.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/modele/Aspirateur.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/enumerations/EModeDeplacement.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/exceptions/DeplacementException.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/strategie/DeplacementStandard.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/interfaces/IRobot.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/start/ReadFile.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/dao/FileReader.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/enumerations/EDeplacement.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/enumerations/EDirection.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/strategie/DeplacementRapide.java
+/home/e93786u/Documents/Cours/BUT3_QualDev_Groupe_2/src/main/java/modele/Grille.java
