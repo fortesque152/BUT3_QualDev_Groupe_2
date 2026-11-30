@@ -1,4 +1,4 @@
-name: CI
+name: CI - Tests unitaires et couverture
 
 # Compilation, tests unitaires, couverture et exécution de l'application
 # à chaque push (toutes branches) et à chaque pull request vers main.
