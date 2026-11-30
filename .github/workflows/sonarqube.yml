@@ -25,4 +25,4 @@ jobs:
       - name: Build, tests, couverture et analyse
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=VOTRE_PROJECT_KEY -Dsonar.organization=VOTRE_ORG
