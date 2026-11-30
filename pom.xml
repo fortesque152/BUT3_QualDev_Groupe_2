@@ -5,7 +5,7 @@
   <version>1.0.0</version>
   <name>Robot</name>
   <description>Application Robot</description>
-  
+
   <properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<jacoco.version>0.8.12</jacoco.version>
@@ -69,5 +69,5 @@
 
 		</plugins>
 	</build>
-  
+
 </project>
