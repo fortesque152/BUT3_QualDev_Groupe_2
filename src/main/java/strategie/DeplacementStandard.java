@@ -1,11 +1,10 @@
 package strategie;
 
 import enumerations.EDeplacement;
-import enumerations.EDirection;
 import exceptions.DeplacementException;
 import interfaces.IRobot;
 
-/** Déplacement historique : avancer d'une case, pivoter de 90 degrés. */
+/** Déplacement historique au sol : avancer d'une case, pivoter de 90 degrés. */
 public class DeplacementStandard implements StrategieDeplacement {
 
     @Override
@@ -18,13 +17,14 @@ public class DeplacementStandard implements StrategieDeplacement {
                 avancer(robot, nombreCasesParAvance());
                 break;
             case D:
-                tourner(robot, 1);
+                robot.setSens(Orientation.pivoter(robot.getSens(), 1));
                 break;
             case G:
-                tourner(robot, -1);
+                robot.setSens(Orientation.pivoter(robot.getSens(), -1));
                 break;
             default:
-                throw new IllegalArgumentException("Commande inconnue : " + commande);
+                // Les commandes de vol (M, B, T, P...) n'ont pas de sens pour un robot au sol.
+                throw new IllegalArgumentException("Commande non supportée par un robot au sol : " + commande);
         }
     }
 
@@ -33,36 +33,9 @@ public class DeplacementStandard implements StrategieDeplacement {
         return 1;
     }
 
-    private void tourner(IRobot robot, int sensRotation) {
-        // Ordre horaire : N, E, S, W.
-        EDirection[] directions = {EDirection.NORTH, EDirection.EAST,
-                EDirection.SOUTH, EDirection.WEST};
-        int index = -1;
-        for (int i = 0; i < directions.length; i++) {
-            if (directions[i] == robot.getSens()) {
-                index = i;
-                break;
-            }
-        }
-        if (index < 0) {
-            throw new IllegalArgumentException("Orientation du robot invalide");
-        }
-        robot.setSens(directions[(index + sensRotation + directions.length) % directions.length]);
-    }
-
     private void avancer(IRobot robot, int distance) throws DeplacementException {
-        int x = robot.getCaseFinale().getX();
-        int y = robot.getCaseFinale().getY();
-        if (robot.getSens() == null) {
-            throw new IllegalArgumentException("Orientation du robot absente");
-        }
-        switch (robot.getSens()) {
-            case NORTH: y -= distance; break;
-            case EAST:  x += distance; break;
-            case WEST:  x -= distance; break;
-            case SOUTH: y += distance; break;
-            default: throw new IllegalArgumentException("Orientation inconnue");
-        }
+        int x = robot.getCaseFinale().getX() + Orientation.dx(robot.getSens()) * distance;
+        int y = robot.getCaseFinale().getY() + Orientation.dy(robot.getSens()) * distance;
         try {
             // Si la destination est hors grille, la position reste inchangée.
             robot.setCaseFinale(robot.getGrille().getCase(x, y));
