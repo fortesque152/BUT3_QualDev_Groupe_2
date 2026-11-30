@@ -104,6 +104,30 @@ public class TestTondeuse {
         new Tondeuse(5, 5, 1, 1, NORTH, null);
     }
 
+    @Test
+    public void testTondeuseRefuseLesCommandesDeVol() throws DeplacementException {
+        Tondeuse tondeuse = new Tondeuse(5, 5, 2, 2, NORTH);
+        RobotManager manager = new RobotManager(tondeuse);
+        for (enumerations.EDeplacement commande : new enumerations.EDeplacement[]{M, B, AM, AB, T, P, S, R}) {
+            try {
+                manager.deplacement(commande);
+                fail("Une tondeuse ne vole pas : " + commande);
+            } catch (IllegalArgumentException attendue) {
+                assertPosition(tondeuse, 2, 2, NORTH);
+            }
+        }
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testManagerSansRobotInterdit() {
+        new RobotManager(null);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testCommandeNullInterdite() throws DeplacementException {
+        new RobotManager(new Tondeuse(5, 5, 1, 1, NORTH)).deplacement(null);
+    }
+
     private static void assertPosition(Tondeuse robot, int x, int y, enumerations.EDirection direction) {
         assertEquals(x, robot.getCaseFinale().getX());
         assertEquals(y, robot.getCaseFinale().getY());
