@@ -1,8 +1,13 @@
 package modele;
 
+import enumerations.EDeplacement;
 import org.junit.Test;
 import service.RobotManager;
 import strategie.DeplacementVol;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import static enumerations.EDeplacement.T;
 import static enumerations.EDirection.NORTH;
@@ -28,6 +33,19 @@ public class TestDrone {
         new RobotManager(drone).deplacement(T);
         assertEquals(1, drone.getAltitude());
         assertTrue(drone.isEnVol());
+    }
+
+    @Test
+    public void testStrategieInjecteeUtiliseeParLeManager() throws Exception {
+        List<EDeplacement> recues = new ArrayList<>();
+        Drone drone = new Drone(5, 5, 3, 1, 2, NORTH, (robot, commande) -> recues.add(commande));
+        new RobotManager(drone).deplacement(T);
+        assertEquals(Collections.singletonList(T), recues);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testStrategieObligatoire() {
+        new Drone(5, 5, 3, 0, 0, NORTH, null);
     }
 
     @Test(expected = IndexOutOfBoundsException.class)
