@@ -1,44 +1,57 @@
-# Tondeuse — Design Pattern Strategy
+# Robots — Design Pattern Strategy
 
-## Modifications
+## Principe
 
-- `IRobot` expose `getStrategieDeplacement()`.
-- `RobotManager` est le **contexte** : il délègue la commande à la stratégie de son robot.
 - `StrategieDeplacement` est l'interface du pattern.
-- `DeplacementStandard` conserve `A` = avancer d'une case, `G` et `D` = tourner de 90°.
-- `DeplacementRapide` donne `A` = avancer de deux cases. Les rotations sont inchangées.
-- `Tondeuse` porte le **paramètre** `EModeDeplacement` (`STANDARD` ou `RAPIDE`). Le constructeur historique conserve STANDARD par défaut. `setModeDeplacement(...)` permet un changement pendant l'exécution.
-- `Grille.getCase` vérifie explicitement les limites de la grille, y compris les coordonnées négatives.
+- `RobotManager` est le **contexte** : il délègue la commande à la stratégie de son robot, fournie par `IRobot.getStrategieDeplacement()`.
+- `IRobotVolant` étend `IRobot` avec ce qui est propre au vol (position 3D, état en vol, point de départ).
 
 ## Architecture
 
 ```text
-RobotManager ----> IRobot <---- Tondeuse
-                       |               |
-                       |               +-- EModeDeplacement
-                       v
-                StrategieDeplacement (interface)
-                       ^
-                       |
-               DeplacementStandard
-                       ^
-                       |
-                DeplacementRapide
+RobotManager ----> IRobot <------------- IRobotVolant
+                     |   ^                    ^
+                     |   |                    |
+                     | Tondeuse             Drone  <---- PiloteDrone
+                     v
+          StrategieDeplacement (interface)
+             ^                  ^
+             |                  |
+   DeplacementStandard    DeplacementVol
+             ^
+             |
+    DeplacementRapide
 ```
 
-Le gestionnaire ignore la logique de mouvement : il délègue à l'objet `StrategieDeplacement` fourni par le robot.
+## Tondeuse
+
+- `DeplacementStandard` : `A` = avancer d'une case, `G` et `D` = tourner de 90°.
+- `DeplacementRapide` : `A` = avancer de deux cases, rotations inchangées.
+- Le mode (`EModeDeplacement`) crée la stratégie ; `setModeDeplacement(...)` la change pendant l'exécution. STANDARD par défaut.
+
+## Drone
+
+Périmètre autorisé (`Grille3D`) : X, Y et Z vont de 0 aux bornes données au constructeur. Z = 0 est le sol.
+
+| Commande | Effet |
+|---|---|
+| `T` | Décoller (altitude 1) |
+| `A` | Avancer d'une case |
+| `AM`, `AB` | Avancer en montant / en descendant (diagonale) |
+| `M`, `B` | Monter / descendre d'un niveau |
+| `G`, `D` | Tourner de 90° |
+| `S` | Vol stationnaire |
+| `P` | Atterrir à la verticale |
+| `R` | Revenir au point de départ puis atterrir |
+
+Une commande impossible (hors périmètre, au sol, sous l'altitude de vol) lève une `DeplacementException` et laisse le drone inchangé.
+
+### Pilotage par coordonnées
+
+`PiloteDrone.allerA(x, y, z)` vérifie la cible, calcule les commandes (`calculerTrajet`) puis les exécute. Une cible hors périmètre est refusée sans qu'aucune commande soit exécutée. Une cible avec Z = 0 fait atterrir le drone à l'arrivée.
 
 ## Exécuter
 
-- Projet Maven Java 8+.
-- `mvn test` : exécute `TestTondeuse` et `TestGrille` avec JUnit 4.
-- `mvn exec:java -Dexec.mainClass=start.DemarreTondeuse` (si le plugin exec Maven est disponible), ou exécuter `DemarreTondeuse.main()` depuis IntelliJ.
-
-## Scénarios couverts
-
-- Deux scénarios historiques préservés.
-- Même commande A : une case en STANDARD, deux en RAPIDE.
-- Changement de stratégie pendant l'exécution sans remplacer le manager.
-- Rotations identiques, quel que soit le mode.
-- Sortie de grille : exception et position conservée, y compris côté négatif.
-- Validation d'un mode `null`.
+- Projet Maven, Java 8+.
+- `mvn verify` : compile, lance tous les tests et produit le rapport de couverture dans `target/site/jacoco`.
+- Démonstrations : `start.DemarreTondeuse` et `start.DemarreDrone` (depuis IntelliJ, ou `java -cp target/classes start.DemarreDrone`).
