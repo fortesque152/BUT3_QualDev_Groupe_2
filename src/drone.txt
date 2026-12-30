@@ -1,2 +1,6 @@
 10 10 5
 2 2 N
+T M D AM S
+ALLER 7 5 2
+G B A
+R
