@@ -24,14 +24,23 @@ public class Drone implements IRobotVolant {
      * @param sens     orientation initiale
      */
     public Drone(int lignes, int colonnes, int hauteur, int posX, int posY, EDirection sens) {
+        this(lignes, colonnes, hauteur, posX, posY, sens, new DeplacementVol());
+    }
+
+    /** Variante permettant de choisir la stratégie de déplacement du drone. */
+    public Drone(int lignes, int colonnes, int hauteur, int posX, int posY, EDirection sens,
+                 StrategieDeplacement strategieDeplacement) {
         if (sens == null) {
             throw new IllegalArgumentException("L'orientation initiale est obligatoire");
+        }
+        if (strategieDeplacement == null) {
+            throw new IllegalArgumentException("La stratégie de déplacement est obligatoire");
         }
         this.espace = new Grille3D(lignes, colonnes, hauteur);
         this.caseDepart = espace.getCase(posX, posY, ALTITUDE_SOL);
         this.caseFinale = caseDepart;
         this.sens = sens;
-        this.strategieDeplacement = new DeplacementVol();
+        this.strategieDeplacement = strategieDeplacement;
     }
 
     public int getAltitude() {
