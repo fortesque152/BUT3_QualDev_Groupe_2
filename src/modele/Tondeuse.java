@@ -3,8 +3,6 @@ package modele;
 import enumerations.EDirection;
 import enumerations.EModeDeplacement;
 import interfaces.IRobot;
-import strategie.DeplacementRapide;
-import strategie.DeplacementStandard;
 import strategie.StrategieDeplacement;
 
 /** Robot tondeuse : son mode détermine sa stratégie de déplacement. */
@@ -40,16 +38,7 @@ public class Tondeuse implements IRobot {
             throw new IllegalArgumentException("Le mode de déplacement ne peut pas être null");
         }
         this.modeDeplacement = modeDeplacement;
-        switch (modeDeplacement) {
-            case STANDARD:
-                this.strategieDeplacement = new DeplacementStandard();
-                break;
-            case RAPIDE:
-                this.strategieDeplacement = new DeplacementRapide();
-                break;
-            default:
-                throw new IllegalArgumentException("Mode inconnu : " + modeDeplacement);
-        }
+        this.strategieDeplacement = modeDeplacement.creerStrategie();
     }
 
     @Override
