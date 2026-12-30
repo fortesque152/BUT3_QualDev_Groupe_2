@@ -14,4 +14,14 @@ public enum EDirection {
 		this.code = code;
 	}
 
+	/** @return la direction correspondant au code (N, E, S ou W). */
+	public static EDirection depuisCode(String code) {
+		for (EDirection direction : values()) {
+			if (direction.code.equals(code)) {
+				return direction;
+			}
+		}
+		throw new IllegalArgumentException("Orientation inconnue : " + code);
+	}
+
 }

@@ -50,6 +50,18 @@ Une commande impossible (hors périmètre, au sol, sous l'altitude de vol) lève
 
 `PiloteDrone.allerA(x, y, z)` vérifie la cible, calcule les commandes (`calculerTrajet`) puis les exécute. Une cible hors périmètre est refusée sans qu'aucune commande soit exécutée. Une cible avec Z = 0 fait atterrir le drone à l'arrivée.
 
+## Fichier de déplacements du drone
+
+Fichier texte, une information par ligne, valeurs séparées par des espaces.
+
+| Ligne | Contenu | Exemple |
+|---|---|---|
+| 1 | Périmètre autorisé : X max, Y max, Z max | `10 10 5` |
+| 2 | Position de départ au sol : X, Y, orientation (`N`, `E`, `S`, `W`) | `2 2 N` |
+| 3 et suivantes | Des commandes (voir le tableau du drone), ou une cible `ALLER X Y Z` | `T M D AM S` ou `ALLER 7 5 2` |
+
+Les lignes sont exécutées dans l'ordre.
+
 ## Exécuter
 
 - Projet Maven, Java 8+.
